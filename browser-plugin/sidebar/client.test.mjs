@@ -69,7 +69,7 @@ test('multi-instance type and session-scoped websocket identity', async () => {
   b.dispose()
 })
 
-test('permission dialog supplies a readable foreground for its opaque fallback background', async () => {
+test('permission card exposes the full destination and submits only an explicit decision', async () => {
   const react = {
     createElement: (type, props, ...children) => ({ type, props: props || {}, children }),
     useMemo: fn => fn(), useSyncExternalStore: (_, get) => get(),
@@ -78,27 +78,39 @@ test('permission dialog supplies a readable foreground for its opaque fallback b
   const f = await fixture(react)
   const controller = f.inject('session').controller('tab')
   controller.start(); f.sockets[0].open()
-  f.sockets[0].onmessage({ data: JSON.stringify({ type: 'permission', requestId: 'r', url: 'https://example.com/' }) })
-  const tree = f.body({ useTabInfo: () => ({ tab: { id: 'tab', visible: true, actions: {} } }), controller: () => controller, t: x => x })
-  const css = tree.children[0].children[0]
-  const permissionRule = css.match(/\.dfb-permission\{([^}]*)\}/)?.[1]
-  assert.match(permissionRule, /(?:^|;)color: *#171717(?:;|$)/, 'the permission foreground must not inherit white from a dark host')
-  assert.match(permissionRule, /(?:^|;)background: *#fff(?:;|$)/)
-  const dialog = tree.children[2].children[2]
-  assert.equal(dialog.props['aria-labelledby'], 'dfb-permission-title')
-  assert.equal(dialog.props['aria-describedby'], 'dfb-permission-hint')
-  const card = dialog.children[0]
-  assert.equal(card.children[0].children[0], 'permission')
-  assert.equal(card.children[0].props.id, 'dfb-permission-title')
-  assert.equal(card.children[1].children[0], 'https://example.com/')
-  assert.equal(card.children[2].children[0], 'permissionHint')
-  assert.equal(card.children[2].props.id, 'dfb-permission-hint')
-  assert.deepEqual(card.children[3].children.map(button => button.children[0]), ['deny', 'allow'])
-  assert.equal(card.children[3].children[1].props.autoFocus, true)
+  const socket = f.sockets[0]
+  const render = () => f.body({ useTabInfo: () => ({ tab: { id: 'tab', visible: true, actions: {} } }), controller: () => controller, t: x => x })
+  const url = 'http://nas.local:8080/files?folder=a%2Fb#details'
+  const deliver = message => socket.onmessage({ data: JSON.stringify(message) })
+  for (const [scope, allow] of [['lan', false], ['unexpected', true]]) {
+    const requestId = `request-${scope}`
+    const before = socket.sent.length
+    deliver({ type: 'permission', url, requestId, scope })
+    const tree = render()
+    const dialog = tree.children[2].children[2].children[0]
+    const [, title, hint, destination, actions] = dialog.children
+    const [label, address] = destination.children
+    assert.equal(dialog.props.role, 'alertdialog')
+    assert.equal(dialog.props['aria-labelledby'], title.props.id)
+    assert.equal(dialog.props['aria-describedby'], `${address.props.id} ${hint.props.id}`)
+    assert.equal(address.children[0], url)
+    assert.equal(label.children[1]?.children[0], scope === 'lan' ? 'lan' : undefined)
+    assert.equal(tree.children[3].children[0], 'awaitingDecision')
+    assert.equal(socket.sent.length, before)
+    assert.deepEqual(actions.children.map(button => button.children[0]), ['deny', 'allow'])
+    assert.equal(actions.children[0].props.autoFocus, true)
+    actions.children[Number(allow)].props.onClick()
+    assert.deepEqual(socket.sent.at(-1), { type: 'permission-response', requestId, allow })
+    actions.children[Number(!allow)].props.onClick()
+    assert.equal(socket.sent.length, before + 1, 'ignore duplicate decisions before the server clears the request')
+    assert.equal(render().children[3].children[0], 'sent')
+    deliver({ type: 'permission-clear', requestId })
+    assert.equal(render().children[2].children[2], null)
+  }
+  const css = render().children[0].children[0]
+  assert.match(css, /color:var\(--dsw-alias-label-primary,#171b24\)/)
+  assert.match(css, /background:var\(--dsw-specific-sidebar-fill,#f4f6fa\)/)
   assert.match(css, /\.dfb-permission-url\{[^}]*overflow-wrap:anywhere/)
-  assert.match(css, /@container \(max-width: 360px\)/)
-  assert.match(css, /@media \(max-width:600px\),\(pointer:coarse\)/)
-  assert.match(css, /min-height:48px!important/)
   assert.match(css, /prefers-reduced-motion:no-preference/)
   controller.dispose()
 })

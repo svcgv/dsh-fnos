@@ -8,8 +8,8 @@ window.__ModuleLoader__.load({
     const KIND = 'controlled-browser'
     const IDENTITY_STORAGE = 'dsh-fnos.controlled-browser.tab-identities.v1'
     const copy = {
-      en: { title: 'Controlled browser', new: 'New controlled browser', description: 'View and control an agent browser', address: 'HTTP or HTTPS address', go: 'Go', back: 'Back', forward: 'Forward', reload: 'Reload', connecting: 'Connecting…', connected: 'Connected', retry: 'Reconnecting…', waiting: 'Waiting for a browser frame', permission: 'Allow the agent to visit this address?', permissionHint: 'Review the full address. Approval applies to this visit only, and the agent will be able to read and interact with the page.', allow: 'Allow this visit', deny: 'Deny', disconnected: 'Disconnected', canvas: 'Remote browser view', invalidAddress: 'Enter a valid HTTP or HTTPS address without credentials' },
-      zh: { title: '受控浏览器', new: '新建受控浏览器', description: '查看并操作智能体浏览器', address: 'HTTP 或 HTTPS 地址', go: '前往', back: '后退', forward: '前进', reload: '刷新', connecting: '连接中…', connected: '已连接', retry: '正在重连…', waiting: '等待浏览器画面', permission: '允许智能体访问此地址？', permissionHint: '请核对完整地址。仅允许本次访问；批准后，智能体可以读取并操作该页面。', allow: '允许本次访问', deny: '拒绝', disconnected: '连接断开', canvas: '远端浏览器画面', invalidAddress: '请输入不含账号密码的有效 HTTP 或 HTTPS 地址' }
+      en: { title: 'Controlled browser', new: 'New controlled browser', description: 'View and control an agent browser', address: 'HTTP or HTTPS address', go: 'Go', back: 'Back', forward: 'Forward', reload: 'Reload', connecting: 'Connecting…', connected: 'Connected', retry: 'Reconnecting…', waiting: 'Waiting for a browser frame', permission: 'Allow the agent to visit this address?', permissionLabel: 'Browser access', destination: 'Requested address', permissionHint: 'If you allow this visit, the agent can read and interact with the page.', local: 'Local device', lan: 'Local network', public: 'Public website', sent: 'Response sent', awaitingDecision: 'Awaiting your decision', allow: 'Allow this visit', deny: 'Deny', disconnected: 'Disconnected', canvas: 'Remote browser view', invalidAddress: 'Enter a valid HTTP or HTTPS address without credentials' },
+      zh: { title: '受控浏览器', new: '新建受控浏览器', description: '查看并操作智能体浏览器', address: 'HTTP 或 HTTPS 地址', go: '前往', back: '后退', forward: '前进', reload: '刷新', connecting: '连接中…', connected: '已连接', retry: '正在重连…', waiting: '等待浏览器画面', permission: '允许智能体访问此地址？', permissionLabel: '浏览器访问请求', destination: '目标地址', permissionHint: '允许后，智能体可以读取并操作该页面。', local: '本机服务', lan: '局域网', public: '公网网站', sent: '已发送决定', awaitingDecision: '等待确认', allow: '允许本次访问', deny: '拒绝', disconnected: '连接断开', canvas: '远端浏览器画面', invalidAddress: '请输入不含账号密码的有效 HTTP 或 HTTPS 地址' }
     }
     const css = `
 .dfb-root{height:100%;min-height:0;display:flex;flex-direction:column;color:var(--dsw-alias-text-primary,inherit);font:inherit;container-type:inline-size}
@@ -17,14 +17,18 @@ window.__ModuleLoader__.load({
 .dfb-root button{font:inherit;color:inherit;background:transparent;border:1px solid var(--dsw-alias-border,#888);border-radius:6px;padding:5px;min-height:36px;cursor:pointer}.dfb-root button:disabled{opacity:.5;cursor:default}
 .dfb-root button:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
 .dfb-view{position:relative;min-height:0;flex:1;display:flex;align-items:center;justify-content:center;overflow:auto}.dfb-view canvas{display:block;max-width:100%;max-height:100%;aspect-ratio:8/5;object-fit:contain;outline-offset:-2px}.dfb-status{padding:6px 8px;font-size:12px;overflow-wrap:anywhere}
-.dfb-permission{position:absolute;inset:0;z-index:1;display:flex;align-items:center;justify-content:center;padding:20px;overflow-y:auto;overscroll-behavior:contain;background:#fff;color:#171717;color-scheme:light}
-.dfb-dialog{width:min(100%,440px);max-height:100%;box-sizing:border-box;padding:24px;overflow-y:auto;border:1px solid #d7dce3;border-radius:16px;background:#fff;box-shadow:0 12px 40px #0000001a}
-.dfb-permission-title{margin:0 0 10px;font-size:19px;font-weight:650;line-height:1.4}
-.dfb-permission-url{margin:0;padding:12px;border:1px solid #e2e6ec;border-radius:8px;background:#f5f7fa;color:#27364b;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12px;line-height:1.6;overflow-wrap:anywhere;word-break:break-word;-webkit-user-select:text;user-select:text}
-.dfb-permission-hint{margin:14px 0 0;color:#4b5565;font-size:13px;line-height:1.65}
-.dfb-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px;margin-top:20px}.dfb-permission button{min-height:44px;padding:10px 16px;font-weight:600}.dfb-permission-allow{flex:1 1 150px;background:#2563eb!important;border-color:#2563eb!important;color:#fff!important}.dfb-permission-deny{flex:0 1 auto;color:#374151!important;background:#fff!important;border-color:#aab3bf!important}.dfb-permission-allow:hover{background:#1d4ed8!important}.dfb-permission-deny:hover{background:#f1f3f6!important}
-@container (max-width: 360px){.dfb-permission{padding:12px}.dfb-dialog{padding:18px;border-radius:12px}.dfb-actions{flex-direction:column-reverse}.dfb-permission-allow,.dfb-permission-deny{width:100%;flex:0 0 auto}}
-@media (max-width:600px),(pointer:coarse){.dfb-permission{padding:12px;align-items:flex-start}.dfb-dialog{margin:auto;padding:20px}.dfb-permission-title{font-size:18px}.dfb-actions{flex-direction:column-reverse}.dfb-permission-allow,.dfb-permission-deny{width:100%;flex:0 0 auto;min-height:48px!important}.dfb-toolbar button{min-width:36px;min-height:44px}.dfb-toolbar input{min-height:44px;font-size:16px}}
+.dfb-permission{position:absolute;inset:0;z-index:1;display:flex;padding:clamp(12px,5cqi,28px);overflow:auto;overscroll-behavior:contain;background:var(--dsw-specific-sidebar-fill,#f4f6fa);color:var(--dsw-alias-label-primary,#171b24)}
+.dfb-dialog{--line:var(--dsw-alias-border-l2,#d8dee7);--muted:var(--dsw-alias-label-secondary,#515c6c);width:min(100%,420px);min-width:0;box-sizing:border-box;margin:auto;padding:22px;border:1px solid var(--line);border-radius:var(--dsw-radius-lg,16px);background:var(--dsw-alias-bg-layer-1,#fff);box-shadow:var(--dsw-shadow-lv2,0 4px 16px #18243a0d)}
+.dfb-kicker{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px;font-weight:600}.dfb-kicker svg{box-sizing:content-box;padding:6px;border-radius:8px;color:var(--dsw-alias-state-business-primary,#355fae);background:var(--dsw-alias-state-business-tertiary,#e8effc)}
+.dfb-permission-title{margin:16px 0 6px;font-size:20px;font-weight:600;line-height:1.4;text-wrap:balance}
+.dfb-permission-hint{margin:0;color:var(--muted);font-size:14px;line-height:1.6}
+.dfb-destination{margin:16px 0 20px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--dsw-specific-sidebar-fill,#f4f6fa)}
+.dfb-url-label{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;color:var(--muted);font-size:12px;font-weight:600}.dfb-scope{font-weight:400}
+.dfb-permission-url{display:block;margin-top:6px;font:13px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere;-webkit-user-select:text;user-select:text}
+.dfb-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.dfb-actions button{min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;font-size:14px;font-weight:600}.dfb-actions .dfb-permission-allow{background:var(--dsw-alias-button-primary-fill,#202734);color:var(--dsw-alias-label-primary-foreground,#fff);border-color:transparent}
+@media (hover:hover){.dfb-actions .dfb-permission-allow:hover:not(:disabled){background:var(--dsw-alias-button-primary-hover,#384154)}.dfb-permission-deny:hover:not(:disabled){background:var(--dsw-alias-interactive-bg-hover,#f1f3f6)}}
+@container (max-width: 360px){.dfb-dialog{padding:16px}.dfb-actions{grid-template-columns:1fr}}
+@media (max-width:600px),(pointer:coarse){.dfb-actions button{min-height:48px}.dfb-toolbar button{min-width:36px;min-height:44px}.dfb-toolbar input{min-height:44px;font-size:16px}}
 @media (prefers-reduced-motion:no-preference){.dfb-dialog{animation:dfb-appear 160ms ease-out}.dfb-permission button{transition:background-color 120ms,border-color 120ms}}@keyframes dfb-appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 `
     function socketUrl(sessionId, tabId) {
@@ -227,7 +231,7 @@ window.__ModuleLoader__.load({
           else if (message.type === 'error') publish({ error: String(message.message || '').slice(0, 240) })
           else if (message.type === 'show') reveal()
           else if (message.type === 'permission' && typeof message.requestId === 'string' && typeof message.url === 'string') {
-            release(); permission = { requestId: message.requestId, url: message.url }; publish({ permission }); reveal()
+            release(); permission = { requestId: message.requestId, url: message.url, scope: ['local', 'lan', 'public'].includes(message.scope) ? message.scope : null }; publish({ permission }); reveal()
           } else if (message.type === 'permission-clear' && (!message.requestId || permission?.requestId === message.requestId)) {
             permission = null; publish({ permission: null })
           } else if (message.type === 'frame' && visible && typeof message.data === 'string' && message.width > 0 && message.height > 0) {
@@ -309,10 +313,31 @@ window.__ModuleLoader__.load({
         attach: node => { canvas = node; if (!node && state.frame) publish({ frame: false }) }, setVisible: value => { if (!value) release(); visible = value; sync() }, mouse, key, release,
         paste: event => { if (!visible || permission) return; const text = event.clipboardData?.getData('text/plain')?.replace(/\0/g, ''); if (!text) return; let value = '', count = 0; for (const char of text) { count += new TextEncoder().encode(char).length; if (count > 4096) break; value += char } if (value && input({ kind: 'text', text: value })) event.preventDefault() },
         command: (type, url) => send(url === undefined ? { type } : { type, url }),
-        respond: allow => { if (permission && send({ type: 'permission-response', requestId: permission.requestId, allow })) publish({ permission: { ...permission, sent: true } }) },
+        respond: (requestId, allow) => {
+          if (!permission || permission.requestId !== requestId || permission.sent) return
+          if (send({ type: 'permission-response', requestId, allow })) {
+            permission = { ...permission, sent: true }; publish({ permission })
+          }
+        },
         close: () => { if (disposed || closing) return; release(); closing = true; visible = false; if (send({ type: 'close' })) { disposed = true; clearTimeout(timer); ws.close(1000, 'tab closed'); ws = null; forget() } else { if (ws) ws.close(); else { clearTimeout(timer); timer = undefined; connect() } } },
         dispose: () => { if (disposed) return; release(); disposed = true; clearTimeout(timer); clearTimeout(moveTimer); if (ws) { if (subscribed) send({ type: 'unsubscribe' }); ws.close(1000, 'plugin disposed'); ws = null } listeners.clear() }
       }
+    }
+    function renderPermission(permission, t, respond) {
+      const id = `dfb-request-${permission.requestId}`
+      return h('div', { className: 'dfb-permission', key: id },
+        h('section', { className: 'dfb-dialog', role: 'alertdialog', 'aria-labelledby': `${id}-title`, 'aria-describedby': `${id}-url ${id}-hint` },
+          h('div', { className: 'dfb-kicker' },
+            h('svg', { width: 18, height: 18, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.7, 'aria-hidden': true },
+              h('rect', { x: 3, y: 4, width: 18, height: 16, rx: 3 }), h('path', { d: 'M3 9h18' })), t('permissionLabel')),
+          h('h2', { className: 'dfb-permission-title', id: `${id}-title` }, t('permission')),
+          h('p', { className: 'dfb-permission-hint', id: `${id}-hint` }, t('permissionHint')),
+          h('div', { className: 'dfb-destination' },
+            h('div', { className: 'dfb-url-label' }, t('destination'), permission.scope && h('span', { className: 'dfb-scope' }, t(permission.scope))),
+            h('bdi', { className: 'dfb-permission-url', dir: 'ltr', id: `${id}-url` }, permission.url)),
+          h('div', { className: 'dfb-actions' },
+            h('button', { type: 'button', className: 'dfb-permission-deny', disabled: permission.sent, autoFocus: true, onClick: () => respond(permission.requestId, false) }, t('deny')),
+            h('button', { type: 'button', className: 'dfb-permission-allow', disabled: permission.sent, onClick: () => respond(permission.requestId, true) }, t('allow')))))
     }
     function Body(props) {
       const { tab } = props.useTabInfo()
@@ -334,8 +359,8 @@ window.__ModuleLoader__.load({
           h('button', { type: 'submit', disabled: state.connection !== 'connected' }, t('go'))),
         h('div', { className: 'dfb-view' }, h('canvas', { ref: canvasRef, tabIndex: 0, 'aria-label': t('canvas'), onMouseDown: e => controller.mouse(e, 'mousePressed'), onMouseUp: e => controller.mouse(e, 'mouseReleased'), onMouseMove: e => controller.mouse(e, 'mouseMoved'), onWheel: e => controller.mouse(e, 'mouseWheel'), onKeyDown: e => controller.key(e, true), onKeyUp: e => controller.key(e, false), onPaste: controller.paste, onBlur: controller.release, onContextMenu: e => e.preventDefault() }),
           !state.frame && h('span', null, t('waiting')),
-          state.permission && h('div', { className: 'dfb-permission', role: 'alertdialog', 'aria-modal': true, 'aria-labelledby': 'dfb-permission-title', 'aria-describedby': 'dfb-permission-hint' }, h('div', { className: 'dfb-dialog' }, h('h2', { id: 'dfb-permission-title', className: 'dfb-permission-title' }, t('permission')), h('p', { className: 'dfb-permission-url', title: state.permission.url }, state.permission.url), h('p', { id: 'dfb-permission-hint', className: 'dfb-permission-hint' }, t('permissionHint')), h('div', { className: 'dfb-actions' }, h('button', { type: 'button', className: 'dfb-permission-deny', disabled: state.permission.sent, onClick: () => controller.respond(false) }, t('deny')), h('button', { type: 'button', className: 'dfb-permission-allow', autoFocus: true, disabled: state.permission.sent, onClick: () => controller.respond(true) }, t('allow')))))),
-        h('div', { className: 'dfb-status', role: 'status' }, t(state.connection), addressError ? ` — ${t('invalidAddress')}` : state.error ? ` — ${state.error}` : ''))
+          state.permission && renderPermission(state.permission, t, controller.respond)),
+        h('div', { className: 'dfb-status', role: 'status' }, t(state.permission ? (state.permission.sent ? 'sent' : 'awaitingDecision') : state.connection), addressError ? ` — ${t('invalidAddress')}` : state.error ? ` — ${state.error}` : ''))
     }
     return {
       inject: ['slots', 'locale', 'sidebarRight', 'sidebarRightTabs'],
