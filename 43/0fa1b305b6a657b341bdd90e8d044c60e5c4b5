@@ -1,0 +1,30 @@
+browser-plugin/live-tabs.test.mjs
+  h_728f7e82ed36a7 98-122
+browser-plugin/live.mjs
+  h_728f7e82ed36a7 582,588-603,620,727
+browser-plugin/sidebar/README.md
+  h_728f7e82ed36a7 5-7,11
+browser-plugin/sidebar/client.js
+  h_728f7e82ed36a7 9,43-126,139-147,154-156,180,210,345-349,352,364-372
+browser-plugin/sidebar/client.test.mjs
+  h_728f7e82ed36a7 6-11,15-16,24-25,36,46,199-235
+docs/browser-acceptance.md
+  h_728f7e82ed36a7 17
+package-lock.json
+  h_728f7e82ed36a7 3,9
+package.json
+  h_728f7e82ed36a7 3
+packaging/fpk/manifest
+  h_728f7e82ed36a7 2,21
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "430fa1b305b6a657b341bdd90e8d044c60e5c4b5",
+  "prompts": {},
+  "humans": {
+    "h_728f7e82ed36a7": {
+      "author": "svcgv <hb1230123@hotmail.com>"
+    }
+  }
+}
