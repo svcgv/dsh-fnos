@@ -31,6 +31,7 @@
 2. **代理充当可信反向代理。** 转发时把 `Host`/`Origin` 重写为 `127.0.0.1:<port>`，剥离 `Set-Cookie`，改写 `Location`，因此上游的 Host/Origin 栅栏仍然有效，而浏览器始终停留在 `/app/dsh-fnos/workspace/` 挂载下。
 3. **凭据不下发。** 子进程环境会过滤全部 `TRIM_*`（`TRIM_API_TOKEN` 是飞牛开放 API 凭据），模型密钥只通过管理员维护的 `shared.env` 或 Harness 自身凭据存储使用，不进入浏览器。
 4. **升级自动复用原数据。** 从 0.1.x 升级时，自动选择最新旧项目并迁移到固定工作区目录，模型、插件、凭据和会话继续可用。
+5. **第三方插件路径兼容。** 飞牛网关把 Harness 挂在 `/app/dsh-fnos/workspace/` 下，而部分插件的 client 半边会以根绝对路径请求自己的 host 路由（如 `/api/<plugin>/...`）。workspace overlay 会注入一个只在该挂载下生效的兼容脚本，把 `fetch`/XHR/WebSocket/EventSource/beacon 的同源根绝对路径重定位到挂载前缀；直接从根路径打开 Harness 时脚本不生效。实现见 `plugin-compat/`。
 
 ## 目录与数据
 
@@ -117,6 +118,8 @@ GitHub Actions 的 `build-fpk` 工作流会用 `ubuntu-24.04` 与 `ubuntu-24.04-
 
 - 工作区默认位于应用私有目录；需要编辑其他目录时，在飞牛应用设置中授予该应用目录读写权限，再从 Harness 添加工作区。
 - 共享插件通过 profile 软链提供默认集合；用户工作区仍可在 Harness 插件页安装自己的插件。
+- 插件路径兼容层覆盖 `fetch`、XHR、WebSocket、EventSource 与 `sendBeacon`；插件若用 `<img src>`、动态 `import()`、Worker 脚本等其它方式直接写死根路径，仍会按浏览器原语义解析。
+- DeepSeek 账号登录使用平台回环回调，飞牛网关反向代理入口无法完成；应用会隐藏左下角账号菜单中的「登录」入口（直接访问 localhost / 桌面客户端不受影响）。已配置官方 API Key 时模型照常使用；需要账号登录请在桌面客户端或本机 `dsh web` 中完成。
 - FPK 内置 pnpm `10.34.9`，插件安装不依赖宿主自行安装 pnpm。
 - 卸载时可选择保留数据（默认）或永久清空全部工作区、配置和日志残留。
 - 单实例模型：同一飞牛用户在 PC 与手机共用同一个 Harness 进程；进程持续运行至应用停止或进程自行退出，避免后台任务被空闲计时中断。

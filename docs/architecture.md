@@ -96,6 +96,12 @@ GET /app/dsh-fnos/workspace/api/echo
 - `$DSH_HOME/cordis.patch.yml` 属于用户级数据。
 - 升级默认插件 = 管理员替换共享目录内容 + 重启实例。
 
+### 第三方插件路径兼容
+
+飞牛网关把 Harness 挂在 `/app/<app>/workspace/` 下，而不少第三方插件的 client 半边以根绝对路径请求自己的 host 路由（`/api/<plugin>/...`、`/sidebar/api/...`）。这种请求在网关根路径会落到飞牛 Web UI，永远到不了 Harness，表现为插件“查询失败”，但直接访问 Harness 端口时正常。
+
+为让这类插件无需修改即可在挂载下工作，always-on 的 `harness-patches/workspace.patch.yml` 通过 `insert` 加载 `app/harness/plugin-compat/index.mjs`。该行监听上游 `webserver/index-inject`，把 `shim.js` 注入 index.html 的 `<head>`，在应用脚本之前安装；脚本只对同源根绝对路径做挂载前缀重写，页面从根路径打开（桌面客户端或 `dsh web` 直连）时完全不生效。兼容层随 Harness payload 发布，不写入也不依赖用户 profile。详见 [../plugin-compat/README.md](../plugin-compat/README.md)。
+
 ## 单工作区迁移
 
 应用入口不再展示项目选择页。每个 uid 使用固定目录：

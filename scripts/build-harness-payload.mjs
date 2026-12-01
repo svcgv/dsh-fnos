@@ -59,7 +59,7 @@ const nativePackages = (nodeArch) => [
   join('node_modules', `sherpa-onnx-linux-${nodeArch}`),
 ]
 
-/** The fixed-page browser extension and its private worker ship beside the Harness. */
+/** The fixed-page browser extension, its private worker and the plugin compatibility shim ship beside the Harness. */
 const payloadExtensions = [
   join('browser-plugin', 'index.mjs'),
   join('browser-plugin', 'acceptance.patch.yml'),
@@ -76,6 +76,9 @@ const payloadExtensions = [
   join('browser-worker', 'live-panel.mjs'),
   join('browser-worker', 'browser-url.mjs'),
   join('browser-worker', 'browser-history.mjs'),
+  join('plugin-compat', 'index.mjs'),
+  join('plugin-compat', 'shim.js'),
+  join('plugin-compat', 'account-login.js'),
   join('workspace.patch.yml'),
 ]
 
@@ -96,7 +99,7 @@ export async function validateHarnessPayload(directory, arch) {
   await verifyAttachmentLocalPatch(directory)
   const missingExtensions = payloadExtensions.filter((path) => !existsSync(join(directory, path)))
   if (missingExtensions.length > 0) {
-    throw new Error(`Harness payload is missing the fixed-page browser extension: ${missingExtensions.join(', ')}`)
+    throw new Error(`Harness payload is missing bundled extensions: ${missingExtensions.join(', ')}`)
   }
   return marker
 }
@@ -106,6 +109,22 @@ async function copyWorkspacePatch(dest) {
   const source = join(root, 'harness-patches', 'workspace.patch.yml')
   if (!existsSync(source)) throw new Error(`workspace overlay source is incomplete: ${source}`)
   await cp(source, join(dest, 'workspace.patch.yml'))
+}
+
+/** Copy the always-on plugin compatibility shim into a Harness payload, without its tests or docs. */
+async function copyPluginCompat(dest) {
+  const source = join(root, 'plugin-compat')
+  const entry = join(source, 'index.mjs')
+  if (!existsSync(entry)) throw new Error(`plugin compatibility source is incomplete: ${entry}`)
+  const target = join(dest, 'plugin-compat')
+  await rm(target, { recursive: true, force: true })
+  await cp(source, target, {
+    recursive: true,
+    filter: (path) => {
+      const file = basename(path)
+      return file !== 'README.md' && !file.endsWith('.test.mjs')
+    },
+  })
 }
 
 /** Copy the opt-in browser extension into a Harness payload, without its tests. */
@@ -182,6 +201,7 @@ export async function buildHarnessPayload(options) {
     harnessVersion: version,
   }, undefined, 2)}\n`)
   await copyBrowserExtensions(dest)
+  await copyPluginCompat(dest)
   await copyWorkspacePatch(dest)
 
   // pnpm/npm copy source modes; `trimacl` reports 000 for ACL-managed files.

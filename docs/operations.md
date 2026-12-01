@@ -98,6 +98,8 @@ sudo /var/apps/dsh-fnos/cmd/main start
 | 缺少 `libatomic.so.1`（应用无法启动） | FPK 应携带 `runtime/lib/libatomic.so.1`；重新生成并安装当前双架构包 |
 | `run_code`/PTC 工具报 `libatomic.so.1: cannot open shared object file` | PTC 子进程不继承 `LD_LIBRARY_PATH`，由 `runtime/bin/dsh-ptc-node` 注入；检查该启动器是否存在且可执行、`runtime/lib/libatomic.so.1` 是否仍在，重装当前 FPK 后重启应用 |
 | 插件安装提示 `spawn pnpm ENOENT` | 确认 0.2.1+ FPK 中存在 `runtime/bin/pnpm` 和 `runtime/pnpm/bin/pnpm.cjs`，并重启应用刷新 `PATH` |
+| 左下角账号菜单没有「登录」入口 | 属预期行为。上游 DeepSeek 账号登录只接受回环地址回调，飞牛网关反向代理入口无法完成，0.2.14+ 会隐藏该入口；直接访问 localhost / 桌面客户端时仍显示。需要账号登录请使用桌面客户端或本机 `dsh web`，模型使用请配置 API Key |
+| 插件页面提示查询失败或接口 404（直连 Harness 正常） | 0.2.12+ 会注入路径兼容脚本。确认 `app/harness/plugin-compat/{index.mjs,shim.js}` 存在、`app/harness/workspace.patch.yml` 含 `dsh-fnos-plugin-compat` 行；浏览器 console 中 `__dshFnosPluginBaseCompat__.basePath` 应为 `/app/dsh-fnos/workspace/`。插件若用 `<img src>`、动态 `import()`、Worker 等非 fetch/XHR/WebSocket 方式写死根路径，兼容层不覆盖 |
 | 页面空白但 200 | Harness 前端产物不完整；重新打包 payload |
 | 同一用户重复启动 | 检查端口占用与 `harness-exit` 记录 |
 | 文件权限异常 | `trimacl` 卷不要用 `ls -l` 判断；用实际读写验证 |

@@ -57,6 +57,16 @@ try {
   if (page.status !== 200 || !body.includes('__DSH_BOOT__')) {
     throw new Error('workspace page did not return the Harness shell')
   }
+  // Third-party plugins request their host routes with root-absolute paths;
+  // the overlay must inject the compatibility shim ahead of the app scripts.
+  if (!body.includes('__dshFnosPluginBaseCompat__')) {
+    throw new Error('workspace page did not include the plugin compatibility shim')
+  }
+  // Reverse-proxied account sign-in is unsupported upstream; the page must carry
+  // the notice that guides users to the supported API-key path.
+  if (!body.includes('__dshFnosAccountLoginHint__')) {
+    throw new Error('workspace page did not include the account sign-in compatibility notice')
+  }
   console.log('smoke: ok')
 } catch (error) {
   console.error(String(error))

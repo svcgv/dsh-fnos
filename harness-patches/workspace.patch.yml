@@ -16,3 +16,14 @@
 - id: ptc-runtime
   config:
     launch: !!js "process.env.DSH_FNOS_PTC_NODE === undefined ? undefined : { kind: 'node-script', executable: process.env.DSH_FNOS_PTC_NODE }"
+
+# Third-party plugin browser halves commonly request their host routes with
+# root-absolute paths ("/api/<plugin>/...", "/sidebar/api/..."). The fnOS
+# gateway mounts this Harness at /app/<app>/workspace, so those requests would
+# leave the app mount and never reach the plugin. The compat row injects a head
+# script that rebases such same-origin URLs onto the served mount; it is a no-op
+# when the Harness is opened from the origin root (desktop client / dsh web).
+# The module file ships beside this overlay in the Harness payload.
+- insert:
+    - id: dsh-fnos-plugin-compat
+      name: './plugin-compat/index.mjs'

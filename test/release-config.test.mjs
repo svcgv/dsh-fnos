@@ -35,6 +35,10 @@ test('ships the fixed first-use workspace overlay', async () => {
   assert.match(patch, /id: ptc-runtime/u)
   assert.match(patch, /DSH_FNOS_PTC_NODE/u)
   assert.match(patch, /executable/u)
+  // Third-party plugins that request root-absolute host routes need the shim
+  // injected by the always-on overlay, not by a user profile bundle.
+  assert.match(patch, /id: dsh-fnos-plugin-compat/u)
+  assert.match(patch, /'\.\/plugin-compat\/index\.mjs'/u)
 })
 
 test('stages an executable PTC launcher beside the runtime libraries', async () => {
