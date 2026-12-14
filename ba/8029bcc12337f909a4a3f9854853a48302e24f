@@ -1,0 +1,25 @@
+browser-plugin/package.json
+  s_4670d12cfec70f::t_629a9e2ee524f8 10-11
+release.json
+  s_4670d12cfec70f::t_c9b1bccf7e18c3 4
+browser-plugin/README.md
+  s_4670d12cfec70f::t_d237fe64634a98 43
+README.md
+  s_4670d12cfec70f::t_c9b1bccf7e18c3 74
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "ba8029bcc12337f909a4a3f9854853a48302e24f",
+  "prompts": {},
+  "sessions": {
+    "s_4670d12cfec70f": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a272ef-93d8-7b81-b1c2-2931e27a44b3",
+        "model": "gpt-6.1-terra"
+      },
+      "human_author": "svcgv <hb1230123@hotmail.com>"
+    }
+  }
+}
