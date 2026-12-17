@@ -47,7 +47,26 @@ jobs:
       - run: npm ci
       - run: npm test
       - name: Build and verify FPK
-        run: node scripts/release.mjs --arch ${{ matrix.arch }}
+        shell: bash
+        env:
+          FNPACK_KEY_BASE64: ${{ secrets.FNPACK_KEY_BASE64 }}
+          FNPACK_CERT_BASE64: ${{ secrets.FNPACK_CERT_BASE64 }}
+        run: |
+          set -euo pipefail
+          if [[ -n "$FNPACK_KEY_BASE64" && -n "$FNPACK_CERT_BASE64" ]]; then
+            umask 077
+            export FNPACK_KEY="$RUNNER_TEMP/fnpack-signing.key"
+            export FNPACK_CERT="$RUNNER_TEMP/fnpack-signing.crt"
+            trap 'rm -f "$FNPACK_KEY" "$FNPACK_CERT"' EXIT
+            printf '%s' "$FNPACK_KEY_BASE64" | base64 --decode > "$FNPACK_KEY"
+            printf '%s' "$FNPACK_CERT_BASE64" | base64 --decode > "$FNPACK_CERT"
+            test -s "$FNPACK_KEY" && test -s "$FNPACK_CERT"
+            unset FNPACK_KEY_BASE64 FNPACK_CERT_BASE64
+          elif [[ "$GITHUB_REF_TYPE" == tag || -n "$FNPACK_KEY_BASE64" || -n "$FNPACK_CERT_BASE64" ]]; then
+            echo 'Both FNPACK_KEY_BASE64 and FNPACK_CERT_BASE64 secrets are required for a signed release.' >&2
+            exit 1
+          fi
+          node scripts/release.mjs --arch ${{ matrix.arch }}
       - name: Checksum
         run: sha256sum dist/dsh-fnos-*-linux-${{ matrix.arch }}.fpk
       - uses: actions/upload-artifact@v4

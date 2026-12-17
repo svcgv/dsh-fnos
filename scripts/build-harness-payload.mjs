@@ -5,6 +5,7 @@ import { pathToFileURL } from 'node:url'
 import { spawnSync } from 'node:child_process'
 import { normalizeModes, root } from './build.mjs'
 import { patchAttachmentLocalFsync, verifyAttachmentLocalPatch } from './attachment-local-patch.mjs'
+import { patchWelcomeNotice } from './welcome-notice-patch.mjs'
 import {
   architectureSpec,
   assertNativeTarget,
@@ -192,6 +193,7 @@ export async function buildHarnessPayload(options) {
 
   await prune(dest)
   await patchAttachmentLocalFsync(dest)
+  await patchWelcomeNotice(dest)
   const relative = entry.slice(dest.length + 1).split('\\').join('/')
   await writeFile(join(dest, 'entry.js'), `import { runCli } from './${relative}'\n\nawait runCli()\n`)
   await writeFile(join(dest, '.dsh-fnos-arch.json'), `${JSON.stringify({
