@@ -1,0 +1,39 @@
+README.md
+  s_0edbdfb0b3505a::t_c709efdf9d76c8 74,91
+.github/workflows/build-fpk.yml
+  s_0edbdfb0b3505a::t_c709efdf9d76c8 50-69
+scripts/build-harness-payload.mjs
+  s_0edbdfb0b3505a::t_e1334869d63b05 8,196
+test/welcome-notice-patch.test.mjs
+  s_0edbdfb0b3505a::t_0301f81786038b 1-44
+release.json
+  s_0edbdfb0b3505a::t_b9e62b4b127ab0 4
+package.json
+  s_0edbdfb0b3505a::t_e907c4d787748c 3
+packaging/fpk/manifest
+  s_0edbdfb0b3505a::t_e907c4d787748c 2,21
+scripts/welcome-notice-patch.mjs
+  s_0edbdfb0b3505a::t_e1334869d63b05 1-29
+browser-plugin/package.json
+  s_0edbdfb0b3505a::t_b9e62b4b127ab0 10-11
+browser-plugin/README.md
+  s_0edbdfb0b3505a::t_30ea965c8a1ad5 43
+package-lock.json
+  s_0edbdfb0b3505a::t_0b1e387e3344b4 3,9
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "840b4df1da8e5f7d86b85aa3052bde71eb1d2350",
+  "prompts": {},
+  "sessions": {
+    "s_0edbdfb0b3505a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27377-96fa-7771-b02b-88d204c681df",
+        "model": "gpt-6.1-terra"
+      },
+      "human_author": "svcgv <hb1230123@hotmail.com>"
+    }
+  }
+}
