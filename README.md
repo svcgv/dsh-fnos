@@ -71,7 +71,7 @@ npm run harness:payload -- --arch arm64   # 在 Linux ARM64 上执行
 npm run harness:payload -- --arch arm64 --from-source /vol1/1000/code/deepseek-harness
 ```
 
-两种方式都会生成带架构标记的 Harness payload。发布版本固定为 `release.json` 中的 `harnessVersion`，当前为上游发布的 `0.3.0-rc.3` 候选版。
+两种方式都会生成带架构标记的 Harness payload。发布版本固定为 `release.json` 中的 `harnessVersion`，当前为上游发布的 `0.3.0-rc.4` 候选版。
 
 ### 2. 构建双架构 FPK
 

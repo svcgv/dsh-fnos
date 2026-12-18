@@ -1,5 +1,5 @@
 appname               = dsh-fnos
-version               = 0.2.15
+version               = 0.2.16
 display_name          = DeepSeek Harness
 desc                  = 原生运行的 DeepSeek Harness，每个飞牛用户一个独立工作区，通过飞牛统一网关登录。
 source                = thirdparty
@@ -18,5 +18,5 @@ ctl_stop              = true
 checkport             = false
 disable_authorization_path = false
 
-changelog             = 0.2.15：升级 DeepSeek Harness 至 0.3.0-rc.3，修正预览说明中的版本号。
+changelog             = 0.2.16：升级 DeepSeek Harness 至 0.3.0-rc.4。
 install_dep_apps      = nodejs_v26
