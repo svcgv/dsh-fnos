@@ -62,14 +62,15 @@ test('real Cordis applies isolated acceptance overlay and fixed scripted model',
     import { boot, loadOverlayPatches } from '@deepseek-ai/dsh-app-boot'
     import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
     import Tools from '@deepseek-ai/dsh-tools'
-    import * as NativeExecutor from '@deepseek-ai/dsh-tool-executor-native'
-    import Sessions from '@deepseek-ai/dsh-session'
+    import * as NativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native'
+    import SessionData from '@deepseek-ai/dsh-session-data-persisted'
+    import SessionStore from '@deepseek-ai/dsh-session-store'
     import Projections from '@deepseek-ai/dsh-session-projection'
     import Agents from '@deepseek-ai/dsh-agent'
     import Llm, { createUserMessage } from '@deepseek-ai/dsh-llm'
     import Loop from '@deepseek-ai/dsh-agent-loop'
     const ctx = await boot('acceptance-test', process.cwd() + '/root.yml', loadOverlayPatches('acceptance-test', process.cwd() + '/plugin/acceptance.patch.yml'), async ctx => {
-      for (const [p,c] of [[SystemPrompt,{}],[Tools,{}],[NativeExecutor,{}],[Sessions,{}],[Projections,{}],[Agents,{}],[Llm,{}],[Loop,{}]]) await ctx.plugin(p,c)
+      for (const [p,c] of [[SessionData,{}],[Projections,{}],[SystemPrompt,{}],[Tools,{}],[NativeToolRegistry,{}],[SessionStore,{}],[Agents,{}],[Llm,{}],[Loop,{}]]) await ctx.plugin(p,c)
     })
     let agent
     try {

@@ -23,7 +23,9 @@ test('isolated real Cordis loading and scoped registration with real Agents', {s
       import { Context } from '@deepseek-ai/cordis'
       import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
       import ToolsService from '@deepseek-ai/dsh-tools'
-      import Sessions from '@deepseek-ai/dsh-session'
+      import * as NativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native'
+      import SessionData from '@deepseek-ai/dsh-session-data-persisted'
+      import SessionStore from '@deepseek-ai/dsh-session-store'
       import Projections from '@deepseek-ai/dsh-session-projection'
       import Agents from '@deepseek-ai/dsh-agent'
       import Llm from '@deepseek-ai/dsh-llm'
@@ -32,7 +34,7 @@ test('isolated real Cordis loading and scoped registration with real Agents', {s
       const ctx = new Context()
       let fiber, a, b
       try {
-        for (const [module, config] of [[SystemPrompt,{}],[ToolsService,{}],[Sessions,{}],[Projections,{}],[Agents,{}],[Llm,{}],[AgentLoop,{}]]) await ctx.plugin(module, config)
+        for (const [module, config] of [[SessionData,{}],[Projections,{}],[SystemPrompt,{}],[ToolsService,{}],[NativeToolRegistry,{}],[SessionStore,{}],[Agents,{}],[Llm,{}],[AgentLoop,{}]]) await ctx.plugin(module, config)
         // No persistence, model adapter, followup, or worker operation is mounted.
         assert.equal(ctx.get('sessionPersistence'), undefined)
         fiber = ctx.plugin(plugin)

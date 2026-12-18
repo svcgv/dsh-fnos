@@ -15,7 +15,7 @@ test('real Agents and isolated workers remain separate and clean up', {skip:proc
     const pluginDir = path.join(tmp,'plugin'), workerDir = path.join(tmp,'browser-worker'), workerTemp = path.join(tmp,'worker-tmp')
     await Promise.all([mkdir(pluginDir),mkdir(workerDir),mkdir(workerTemp)])
     for (const name of ['index.mjs','runtime.mjs','worker-client.mjs']) await copyFile(path.join(source,name), path.join(pluginDir,name))
-    for (const name of ['worker.mjs','isolation.mjs','fixture-http.mjs','process-groups.mjs']) await copyFile(path.join(source,'../browser-worker',name), path.join(workerDir,name))
+    for (const name of ['worker.mjs','isolation.mjs','fixture-http.mjs','process-groups.mjs','live-panel.mjs','browser-url.mjs','browser-history.mjs']) await copyFile(path.join(source,'../browser-worker',name), path.join(workerDir,name))
     await symlink('/vol1/@appcenter/dsh-fnos/harness/node_modules',path.join(tmp,'node_modules'),'dir')
     const script = `
       import assert from 'node:assert/strict'
@@ -26,7 +26,9 @@ test('real Agents and isolated workers remain separate and clean up', {skip:proc
       import { Context } from '@deepseek-ai/cordis'
       import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
       import Tools from '@deepseek-ai/dsh-tools'
-      import Sessions from '@deepseek-ai/dsh-session'
+      import * as NativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native'
+      import SessionData from '@deepseek-ai/dsh-session-data-persisted'
+      import SessionStore from '@deepseek-ai/dsh-session-store'
       import Projections from '@deepseek-ai/dsh-session-projection'
       import Agents from '@deepseek-ai/dsh-agent'
       import Llm from '@deepseek-ai/dsh-llm'
@@ -50,7 +52,7 @@ test('real Agents and isolated workers remain separate and clean up', {skip:proc
       const ctx = new Context()
       let fiber, a, b
       try {
-        for (const [p,c] of [[SystemPrompt,{}],[Tools,{}],[Sessions,{}],[Projections,{}],[Agents,{}],[Llm,{}],[AgentLoop,{}]]) await ctx.plugin(p,c)
+        for (const [p,c] of [[SessionData,{}],[Projections,{}],[SystemPrompt,{}],[Tools,{}],[NativeToolRegistry,{}],[SessionStore,{}],[Agents,{}],[Llm,{}],[AgentLoop,{}]]) await ctx.plugin(p,c)
         assert.equal(ctx.get('sessionPersistence'),undefined)
         fiber = ctx.plugin(plugin); await fiber
         a = await ctx.agents.create({sessionId:'e2e-a'})
