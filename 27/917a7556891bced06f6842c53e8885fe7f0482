@@ -1,0 +1,25 @@
+browser-plugin/cordis.test.mjs
+  s_7bf9918ae74b86::t_cc11bfc658616f 27-28
+  s_7bf9918ae74b86::t_7f3d0496dd7d45 26,37
+browser-plugin/agent-worker.test.mjs
+  s_7bf9918ae74b86::t_65cae5515a3683 18
+  s_7bf9918ae74b86::t_760de87a502dde 29-31,55
+test/experimental-browser-harness.test.ts
+  s_7bf9918ae74b86::t_760de87a502dde 65-67,73
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "27917a7556891bced06f6842c53e8885fe7f0482",
+  "prompts": {},
+  "sessions": {
+    "s_7bf9918ae74b86": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2886b-bbef-7440-bd16-099c9433cc5c",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "svcgv <hb1230123@hotmail.com>"
+    }
+  }
+}
