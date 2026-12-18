@@ -1,0 +1,31 @@
+browser-plugin/package.json
+  s_7bf9918ae74b86::t_cfd12a65e2f25d 10-11
+package.json
+  s_7bf9918ae74b86::t_cfd12a65e2f25d 3
+release.json
+  s_7bf9918ae74b86::t_cfd12a65e2f25d 4
+packaging/fpk/manifest
+  s_7bf9918ae74b86::t_cfd12a65e2f25d 2,21
+README.md
+  s_7bf9918ae74b86::t_0312c325a91eaa 74
+browser-plugin/README.md
+  s_7bf9918ae74b86::t_c6c9067f23beea 43
+package-lock.json
+  s_7bf9918ae74b86::t_c6318893f7373f 3,9
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "0990728f272c28fc10931a7ffbf3b0302a6545d9",
+  "prompts": {},
+  "sessions": {
+    "s_7bf9918ae74b86": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2886b-bbef-7440-bd16-099c9433cc5c",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "svcgv <hb1230123@hotmail.com>"
+    }
+  }
+}
