@@ -1,0 +1,24 @@
+release.json
+  s_411e9f84074c59::t_6c87a982dc71db 4
+README.md
+  s_411e9f84074c59::t_50cc64a4326262 112
+  s_411e9f84074c59::t_6c87a982dc71db 74
+packaging/fpk/manifest
+  s_411e9f84074c59::t_6c87a982dc71db 21
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c4737f0df887da055dbc37635f3f7597a021baa0",
+  "prompts": {},
+  "sessions": {
+    "s_411e9f84074c59": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2c756-d2db-7a63-bb05-8ceba0ea20ab",
+        "model": "gpt-6.1-terra"
+      },
+      "human_author": "svcgv <hb1230123@hotmail.com>"
+    }
+  }
+}
