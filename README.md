@@ -71,7 +71,7 @@ npm run harness:payload -- --arch arm64   # 在 Linux ARM64 上执行
 npm run harness:payload -- --arch arm64 --from-source /vol1/1000/code/deepseek-harness
 ```
 
-两种方式都会生成带架构标记的 Harness payload。发布版本固定为 `release.json` 中的 `harnessVersion`，当前为上游发布的 `0.3.0-rc.4` 候选版。
+两种方式都会生成带架构标记的 Harness payload。发布版本固定为 `release.json` 中的 `harnessVersion`，当前为上游发布的 `0.4.0-rc.2` 候选版。
 
 ### 2. 构建双架构 FPK
 
@@ -109,6 +109,7 @@ GitHub Actions 的 `build-fpk` 工作流会用 `ubuntu-24.04` 与 `ubuntu-24.04-
 ## 升级与迁移
 
 - 应用版本、Harness payload 与 libatomic 兼容库随 FPK 一起升级；Node.js 26 由飞牛 `nodejs_v26` 插件维护。
+- 升级到 Harness 0.4 前请备份用户工作区：上游会迁移工作区记录，回退旧版本前应恢复升级前的备份。
 - 升级前由 `cmd/upgrade_init` 停止服务，用户数据目录不被改写。
 - 0.2.0 首次访问会把最新旧项目目录迁移到 `${TRIM_PKGHOME}/users/<uid>/harness/`，其他旧项目保持不动。
 - 备份：复制 `${TRIM_PKGHOME}/users/<uid>/harness`。
