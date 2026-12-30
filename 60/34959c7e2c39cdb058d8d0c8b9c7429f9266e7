@@ -1,0 +1,23 @@
+package.json
+  s_411e9f84074c59::t_2439e4a1564e8f 3
+packaging/fpk/manifest
+  s_411e9f84074c59::t_37d06b83ac193f 2,21
+package-lock.json
+  s_411e9f84074c59::t_0bdfb15ff1e9e0 3,9
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "6034959c7e2c39cdb058d8d0c8b9c7429f9266e7",
+  "prompts": {},
+  "sessions": {
+    "s_411e9f84074c59": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2c756-d2db-7a63-bb05-8ceba0ea20ab",
+        "model": "gpt-6.1-terra"
+      },
+      "human_author": "svcgv <hb1230123@hotmail.com>"
+    }
+  }
+}
